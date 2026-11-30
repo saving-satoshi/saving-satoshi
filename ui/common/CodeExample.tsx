@@ -3,7 +3,7 @@
 import clsx from 'clsx'
 import { useContext } from 'react'
 import { CopyButton } from 'shared'
-import { SpoilerContext } from './SpoilerContext'
+import { SpoilerContext, SpoilerNote } from './SpoilerContext'
 
 export default function CodeExample({
   code,
@@ -32,6 +32,7 @@ export default function CodeExample({
       >
         {code}
         {copy && !inSpoiler ? <CopyButton compact content={code} /> : null}
+        {inSpoiler ? <SpoilerNote /> : null}
       </span>
     </pre>
   )
