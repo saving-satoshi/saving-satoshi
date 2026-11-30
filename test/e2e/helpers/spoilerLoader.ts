@@ -70,16 +70,16 @@ export async function getAnswersFromSpoiler(page: Page): Promise<string[]> {
   const checkbox = page.getByRole('checkbox')
   await checkbox.evaluate((el: HTMLInputElement) => el.click())
 
-  // 4. Wait for Copy buttons to appear (one per answer).
-  const copyButtons = page.getByRole('button', { name: /copy/i })
-  await copyButtons.first().waitFor({ timeout: 5000 })
+  // 4. Wait for the answer code blocks to appear (one per answer).
+  // Spoilers no longer have copy buttons, so read the code blocks directly
+  const codeBlocks = page.locator(CODE_BLOCK_SPOILER)
+  await codeBlocks.first().waitFor({ timeout: 5000 })
 
-  // 5. Extract all answers from containers with Copy buttons.
+  // 5. Extract all answers from the code blocks.
   const answers: string[] = []
-  const count = await copyButtons.count()
+  const count = await codeBlocks.count()
   for (let i = 0; i < count; i++) {
-    const container = copyButtons.nth(i).locator('..')
-    const text = ((await container.textContent()) ?? '').trim()
+    const text = ((await codeBlocks.nth(i).textContent()) ?? '').trim()
     if (text) {
       answers.push(text)
     }
