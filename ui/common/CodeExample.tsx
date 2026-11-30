@@ -1,5 +1,9 @@
+'use client'
+
 import clsx from 'clsx'
+import { useContext } from 'react'
 import { CopyButton } from 'shared'
+import { SpoilerContext, SpoilerNote } from './SpoilerContext'
 
 export default function CodeExample({
   code,
@@ -14,6 +18,7 @@ export default function CodeExample({
   text?: boolean
   className?: string
 }) {
+  const inSpoiler = useContext(SpoilerContext)
   return (
     <pre className={clsx('bg-[#00000033] p-2', className)}>
       <span
@@ -26,7 +31,8 @@ export default function CodeExample({
         )}
       >
         {code}
-        {copy ? <CopyButton compact content={code} /> : null}
+        {copy && !inSpoiler ? <CopyButton compact content={code} /> : null}
+        {inSpoiler ? <SpoilerNote /> : null}
       </span>
     </pre>
   )

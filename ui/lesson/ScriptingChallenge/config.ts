@@ -16,6 +16,7 @@ export const monacoOptions: editor.IStandaloneEditorConstructionOptions = {
 
 export const readOnlyOptions: editor.IStandaloneEditorConstructionOptions = {
   readOnly: true,
+  contextmenu: false,
   minimap: { enabled: false },
   scrollBeyondLastLine: false,
   scrollbar: {
