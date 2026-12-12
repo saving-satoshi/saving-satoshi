@@ -25,10 +25,10 @@ export default function Outro5({ lang }) {
       gradientTheme={metadata.gradientTheme}
       saveAndProceed
     >
-      <h1 className="text-5xl font-bold text-white">
+      <h1 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
         {t('chapter_ten.outro_five.heading_one')}
       </h1>
-      <p className="mt-4 font-nunito text-2xl text-white">
+      <p className="mt-4 font-nunito text-lg text-white sm:text-xl lg:text-xl">
         {t('chapter_ten.outro_five.paragraph_one')}
       </p>
     </ChapterEnd>
