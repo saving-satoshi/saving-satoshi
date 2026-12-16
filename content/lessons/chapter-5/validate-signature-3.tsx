@@ -65,8 +65,8 @@ function encode_message(text) {
     Buffer.from([textBytes.length]),
     textBytes
   ])
-  const singleHash = Hash('sha256').update(vector).digest();
-  const doubleHash = Hash('sha256').update(singleHash).digest();
+  const singleHash = crypto.createHash('sha256').update(vector).digest();
+  const doubleHash = crypto.createHash('sha256').update(singleHash).digest();
   const msgHex = doubleHash.toString('hex');
   return BigInt('0x' + msgHex)
 }
