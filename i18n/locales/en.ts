@@ -2715,7 +2715,7 @@ Stack Hint: To spend before the secret is revealed, Vanderpoole uses his signatu
     hash_length_invalid: `Hash must be 64 characters long.`,
     hash_prefix_invalid: `Hash must start with 5 zeroes.`,
     ensure_proper_decoding: `Ensure you are properly decoding your answer`,
-    array_20_bytes: `Array must be 20 bytes long`,
+    hash_20_bytes_hex: `Hash must be a 40-character hex string (20 bytes)`,
     not_hex_value: `Answer is not a hexadecimal value`,
     ensure_own_key: `Ensure you are using your own key object`,
     ensure_multiply_by_g: `Ensure you are multiplying the private key by G`,

@@ -51,7 +51,7 @@ ${prevData?.data && 'compressedPublicKey = ' + "'" + dataObject + "'"}
 
 // Get the sha256 digest of the compressed public key.
 // Then get the ripemd160 digest of that sha256 hash
-// Return 20-byte array
+// Return the 20-byte hash as a 40-character hex string
 function hashCompressed(compressedPublicKey) {
 
 }
@@ -60,11 +60,12 @@ function hashCompressed(compressedPublicKey) {
       if (answer.startsWith('<Buffer')) {
         return [false, t('validation.ensure_proper_decoding')]
       }
-      if (answer.length !== 40) {
-        return [false, t('validation.array_20_bytes')]
+      if (!/^[0-9a-fA-F]{40}$/.test(answer)) {
+        return [false, t('validation.hash_20_bytes_hex')]
       }
+      const normalizedAnswer = answer.toLowerCase()
       if (
-        answer !==
+        normalizedAnswer !==
           crypto
             .createHash('ripemd160')
             .update(
@@ -74,7 +75,7 @@ function hashCompressed(compressedPublicKey) {
                 .digest()
             )
             .digest('hex') ||
-        answer === 'b472a266d0bd89c13706a4132ccfb16f7c3b9fcb'
+        normalizedAnswer === 'b472a266d0bd89c13706a4132ccfb16f7c3b9fcb'
       ) {
         return [
           false,
@@ -99,18 +100,19 @@ ${prevData?.data && 'compressed_public_key = ' + "'" + dataObject + "'"}
 
 # Get the sha256 digest of the compressed public key.
 # Then get the ripemd160 digest of that sha256 hash
-# Return 20-byte array
+# Return the 20-byte hash as a 40-character hex string
 def hash_compressed(compressed_public_key):
 `,
     validate: async (answer) => {
       if (answer.startsWith("b'")) {
         return [false, t('validation.ensure_proper_decoding')]
       }
-      if (answer.length !== 40) {
-        return [false, t('validation.array_20_bytes')]
+      if (!/^[0-9a-fA-F]{40}$/.test(answer)) {
+        return [false, t('validation.hash_20_bytes_hex')]
       }
+      const normalizedAnswer = answer.toLowerCase()
       if (
-        answer !==
+        normalizedAnswer !==
           crypto
             .createHash('ripemd160')
             .update(
@@ -120,7 +122,7 @@ def hash_compressed(compressed_public_key):
                 .digest()
             )
             .digest('hex') ||
-        answer === 'b472a266d0bd89c13706a4132ccfb16f7c3b9fcb'
+        normalizedAnswer === 'b472a266d0bd89c13706a4132ccfb16f7c3b9fcb'
       ) {
         return [
           false,
