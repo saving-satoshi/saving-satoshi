@@ -49,6 +49,9 @@ function encode_message(text){
         if (answer == correctAnswer) {
           return [true, t('chapter_five.validate_signature_one.success')]
         }
+        if (/^[0-9a-f]{64}$/i.test(answer)) {
+          return [false, t('validation.not_quite_right')]
+        }
         return [false, t('validation.not_valid_hex')]
       }
       return [false, t('validation.return_value')]
@@ -83,6 +86,9 @@ def encode_message(text):
       if (answer) {
         if (answer === correctAnswer) {
           return [true, t('chapter_five.validate_signature_one.success')]
+        }
+        if (/^[0-9a-f]{64}$/i.test(answer)) {
+          return [false, t('validation.not_quite_right')]
         }
         return [false, t('validation.not_valid_hex')]
       }
