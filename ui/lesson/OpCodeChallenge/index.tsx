@@ -2,7 +2,6 @@
 
 import { useDynamicHeight, useMediaQuery } from 'hooks'
 import React, { useEffect, useState, useContext } from 'react'
-import { ArrowsProvider } from 'state/ArrowsContext'
 import { LessonDirection, LessonView } from 'types'
 import { Lesson, LessonTabs } from 'ui'
 import OpRunner from './OpRunner'
@@ -63,20 +62,18 @@ export default function OpCodeChallenge({
           }
         )}
       >
-        <ArrowsProvider>
-          <OpRunner
-            lang={lang}
-            answerScript={answerScript}
-            readOnly={readOnly}
-            prePopulate={prePopulate}
-            initialStackScript={initialStackScript}
-            success={success}
-            initialHeight={initialHeight}
-            advancedChallenge={advancedChallenge}
-            setSuccess={setSuccess}
-            nextStepMessage={nextStepMessage}
-          />
-        </ArrowsProvider>
+        <OpRunner
+          lang={lang}
+          answerScript={answerScript}
+          readOnly={readOnly}
+          prePopulate={prePopulate}
+          initialStackScript={initialStackScript}
+          success={success}
+          initialHeight={initialHeight}
+          advancedChallenge={advancedChallenge}
+          setSuccess={setSuccess}
+          nextStepMessage={nextStepMessage}
+        />
       </div>
     </Lesson>
   )
